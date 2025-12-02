@@ -3,6 +3,7 @@ EID = RegisterMod("External Item Descriptions", 1)
 -- important variables
 EID.GameVersion = "ab+"
 EID.descriptions = {} -- Table that holds all translation strings
+EID.ItemNames = {} -- Table that holds all item names for each language
 EID.enableDebug = false
 local game = Game()
 EID.isRepentancePlus = REPENTANCE_PLUS or FontRenderSettings ~= nil -- Repentance+ adds FontRenderSettings() class. We use this to check if the DLC is enabled. V1.9.7.7 added REPENTANCE_PLUS variable
@@ -11,8 +12,8 @@ EID.isRepentance = REPENTANCE or EID.isRepentancePlus -- REPENTANCE variable can
 require("eid_config")
 EID.Config = EID.UserConfig
 EID.Config.Version = "3.2" -- note: changing this will reset everyone's settings to default!
-EID.ModVersion = 5.05
-EID.ModVersionCommit = "8608bf2"
+EID.ModVersion = 5.10
+EID.ModVersionCommit = "374cded"
 EID.DefaultConfig.Version = EID.Config.Version
 EID.isHidden = false
 EID.player = nil -- The primary Player Entity of Player 1
@@ -109,6 +110,7 @@ end
 
 require("features.eid_api")
 require("features.eid_modular_descriptions")
+require("features.eid_modular_data_modifiers")
 require("features.eid_grid_descriptions")
 
 require("features.eid_language_manager")
@@ -384,16 +386,10 @@ function EID:CheckVoidAbsorbs(_, _, player)
 	player = player or EID.player
 	local playerID = EID:getPlayerID(player, true)
 	EID.absorbedItems[tostring(playerID)] = EID.absorbedItems[tostring(playerID)] or {}
-	-- Remove single use items from Void on use in Repentance
-	if EID.isRepentance then
-		for k,_ in pairs(EID.SingleUseCollectibles) do
-			EID.absorbedItems[tostring(playerID)][tostring(k)] = nil
-		end
-	end
-	for _,v in ipairs(EID:VoidRoomCheck()) do
-		-- Don't include single use items in AB+ (they're immediately used and gone)
-		if EID.isRepentance or not EID.SingleUseCollectibles[v] then
-			EID.absorbedItems[tostring(playerID)][tostring(v)] = true
+	for _,itemID in ipairs(EID:VoidRoomCheck()) do
+		-- Don't include single use items in Repentance, since they are not permanently absorbed
+		if not(EID.isRepentance and (EID.ItemData[itemID] and EID.ItemData[itemID].SingleUseInfo)) then
+			EID.absorbedItems[tostring(playerID)][tostring(itemID)] = true
 		end
 	end
 	EID.RecheckVoid = true
@@ -659,7 +655,7 @@ function EID:printDescription(desc, cachedID)
 			if not EID.Config["ShowQuality"] then
 				curName = curName.." - "
 			end
-			curName = curName..""..(EID.ItemPoolTypeToMarkup[desc.ItemPoolType] or "{{ItemPoolTreasure}}")
+			curName = curName..""..(EID.ItemPoolTypeToMarkup[desc.ItemPoolType] or "{{ItemPoolUnknown}}")
 		end
 	end
 	-- Display the mod this item is from
@@ -721,6 +717,25 @@ function EID:printDescription(desc, cachedID)
 			end
 		end
 	end
+	-- Display Possible Pool for Collectible
+	if EID.isRepentance and EID.Config["ShowContainItemPool"] and (desc.ObjType == 5 and desc.ObjVariant == 100 and desc.ObjSubType ~= nil) then
+		local itemConfig = EID.itemConfig:GetCollectible(desc.ObjSubType)
+		if itemConfig:IsCollectible() then
+			local pools = EID:GetPoolsForCollectible(desc.ObjSubType)
+			if pools and #pools > 0 then
+				local poolName = "{{ItemPool}} {{NoLB}}"
+
+				for _, pool in ipairs(pools) do
+					if EID.ItemPoolTypeToMarkup[pool] then
+						poolName = poolName .. "" .. EID.ItemPoolTypeToMarkup[pool]
+					end
+				end
+
+				renderPos = EID:printBulletPoints(poolName, renderPos, desc.IgnoreBulletPointIconConfig)
+			end
+		end
+	end
+
 	-- Display Last Pool for Collectible for full reroll effects (name)
 	if desc.ItemPoolType and not EID.InsideItemReminder and EID.Config["ShowItemPoolText"] then
 		local itemConfig = EID.itemConfig:GetCollectible(desc.ObjSubType)
@@ -730,7 +745,8 @@ function EID:printDescription(desc, cachedID)
 			local poolName = ""
 			local poolDescPrepend = EID:getDescriptionEntry("itemPoolFor")
 			local poolDescTable = EID:getDescriptionEntry("itemPoolNames")
-			poolName = "{{"..EID.Config["ItemPoolTextColor"].."}}"..poolDescPrepend..""..(EID.ItemPoolTypeToMarkup[lastPool] or "{{ItemPoolTreasure}}")..poolDescTable[lastPool] .. "{{CR}}#"
+			local poolDescTableEng = EID:getDescriptionEntryEnglish("itemPoolNames")
+			poolName = "{{RolledItemPool}} {{NoLB}}{{"..EID.Config["ItemPoolTextColor"].."}}"..poolDescPrepend..""..(EID.ItemPoolTypeToMarkup[lastPool] or "{{ItemPoolUnknown}}")..(poolDescTable[lastPool] or poolDescTableEng[lastPool] or "Modded item pool") .. "{{CR}}#"
 
 			renderPos = EID:printBulletPoints(poolName, renderPos, desc.IgnoreBulletPointIconConfig)
 		end
@@ -748,30 +764,36 @@ end
 function EID:printBulletPoints(description, renderPos, ignoreBPConfig)
 	local textboxWidth = tonumber(EID.Config["TextboxWidth"])
 	local textScale = Vector(EID.Scale, EID.Scale)
+	local textOffset = Vector(12 * EID.Scale, 0) -- offset of the text to the bullet point
+	local bulletpointOffset = Vector(-3 * EID.Scale, 0) -- offset of bulletpoint icons relative to the default bulletpoint
+
 	description = EID:replaceNameMarkupStrings(description)
 	description = EID:replaceShortMarkupStrings(description)
 	description = EID:replaceMarkupSize(description)
 	for line in string.gmatch(description, "([^#]+)") do
-		local formatedLines = EID:fitTextToWidth(line, textboxWidth, EID.BreakUtf8CharsLanguage[EID:getLanguage()])
+		local editedLine, numIndentations = EID:handleTextIndentation(line)
+		local formatedLines = EID:fitTextToWidth(editedLine, textboxWidth, EID.BreakUtf8CharsLanguage[EID:getLanguage()])
 		local textColor = EID:getTextColor()
+
+		local indentOffset = textOffset * numIndentations
 		for i, lineToPrint in ipairs(formatedLines) do
 			-- render bulletpoint
 			if i == 1 then
 				local bpIcon, rejectedIcon = EID:handleBulletpointIcon(lineToPrint, ignoreBPConfig)
 				if EID:getIcon(bpIcon) ~= EID.InlineIcons["ERROR"] then
 					lineToPrint = string.gsub(lineToPrint, bpIcon, "", 1)
-					textColor =	EID:renderString(bpIcon, renderPos + Vector(-3 * EID.Scale, 0), textScale , textColor, true)
+					textColor =	EID:renderString(bpIcon, renderPos + bulletpointOffset + indentOffset, textScale , textColor, true)
 				else
 					if rejectedIcon then lineToPrint = string.gsub(lineToPrint, rejectedIcon, "", 1) end
-					textColor =	EID:renderString(bpIcon, renderPos, textScale , textColor)
+					textColor =	EID:renderString(bpIcon, renderPos + indentOffset, textScale , textColor)
 				end
 				EID.LastRenderCallColor = EID:copyKColor(textColor) -- Save line start Color for eventual Color Reset call
 			end
 			-- Remove leading spaces
 			lineToPrint = lineToPrint:match('^%s*(.*)')
 			-- render text
-			textColor =	EID:renderString(lineToPrint, renderPos + Vector(12 * EID.Scale, 0), textScale, textColor)
-				renderPos.Y = renderPos.Y + EID.lineHeight * EID.Scale
+			textColor =	EID:renderString(lineToPrint, renderPos + textOffset + indentOffset, textScale, textColor)
+			renderPos.Y = renderPos.Y + EID.lineHeight * EID.Scale
 		end
 	end
 	return renderPos
@@ -1085,7 +1107,7 @@ function EID:onGameUpdate()
 	EID:checkPlayersForMissingItems()
 	EID:evaluateQueuedItems()
 	EID:evaluateHeldPill()
-	
+
 	EID.TabHeldLastFrame = EID.TabHeldThisFrame
 	EID.TabHeldThisFrame = EID:PlayersActionPressed(EID.Config["BagOfCraftingToggleKey"])
 
@@ -1109,14 +1131,14 @@ function EID:onGameUpdate()
 
 		EID.RecheckVoid = true
 	end
-	
+
 	-- Check player items for starting items
 	if EID.ShouldCheckStartingItems then
 		EID:UpdateAllPlayerPassiveItems()
 		EID:SetOldestItemIndex()
 		EID.ShouldCheckStartingItems = false
 	end
-	
+
 	if EID.isRepentance then
 		EID:WatchForGlitchedCrown()
 		EID:UpdateWildCardEffects()
@@ -1206,7 +1228,7 @@ end
 function EID:CheckPosModifiers()
 	-- HUD offset adjustment, done every frame so it looks nice while changing the option
 	if Options then
-		-- Read the HUD offset from the Options table if it exists. 
+		-- Read the HUD offset from the Options table if it exists.
 		-- +3 Y to avoid overlapping with the shadow of the charge bar hud
 		EID:addTextPosModifier("HudOffset", Vector(20, 12) * (Options.HUDOffset - 1) + Vector(0, 3))
 	else
@@ -1514,7 +1536,7 @@ function EID:OnRender()
 						EID:addDescriptionToPrint(EID:getDescriptionObj(closest.Type, closest.Variant, closest.SubType+1, closest))
 					-- Handle Card Reading Portals
 					elseif closest.Type == 1000 and closest.Variant == 161 then
-						if closest.SubType <= 2 or (EID.isRepentancePlus and closest.SubType == 3) then 
+						if closest.SubType <= 2 or (EID.isRepentancePlus and closest.SubType == 3) then
 							local subtypeToCard = {18, 5, 19}
 							if EID.isRepentancePlus then
 								subtypeToCard = {18, 5, 19, 10}
@@ -1539,7 +1561,7 @@ function EID:OnRender()
 							if EID:getEntityData(closest, "EID_DontHide") ~= true then
 								local isHideUncollected = EID.Config["HideUncollectedItemDescriptions"] and EID:requiredForCollectionPage(collectibleID)
 								if (EID.Config["DisableOnCurse"] and EID:hasCurseBlind()) or (isHideUncollected) or (EID.Config["DisableOnAprilFoolsChallenge"] and game.Challenge == Challenge.CHALLENGE_APRILS_FOOL) then
-									local description = isHideUncollected and EID:getDescriptionEntry("CollectionPageInfo") or nil		
+									local description = isHideUncollected and EID:getDescriptionEntry("CollectionPageInfo") or nil
 									EID:addQuestionMarkDescription(closest, description)
 									wasHidden = true;
 								end
@@ -1721,10 +1743,10 @@ end
 EID:AddCallback(ModCallbacks.MC_USE_ITEM, OnUseD4, CollectibleType.COLLECTIBLE_D4)
 
 -- MC_PRE_USE_ITEM callback to watch for smelting trinkets; includes Gulp and Marbles
-function EID:OnUseSmelter(_, _, _, player)
+function EID:OnUseSmelter(_, _, player)
 	player = player or EID.player
 	local playerNum = EID:getPlayerID(player, true)
-	
+
 	EID.GulpedTrinkets[playerNum] = EID.GulpedTrinkets[playerNum] or {}
 	for i=0,1 do
 		local trinket = player:GetTrinket(i)
@@ -1837,7 +1859,7 @@ function EID:OnGameStart(isSave)
 	--Loading Moddata--
 	if EID:HasData() then
 		local savedEIDConfig = json.decode(Isaac.LoadModData(EID))
-		
+
 		-- JSON saves integer table keys as strings. we need to transform them back... used in OnGameStart
 		local function ConvertSavedTable(tableName)
 			for playerID, data in pairs(savedEIDConfig[tableName] or {}) do
@@ -1852,7 +1874,7 @@ function EID:OnGameStart(isSave)
 				EID[tableName][tonumber(playerID)] = convertedData
 			end
 		end
-		
+
 		-- collection progress
 		EID.CollectedItems = savedEIDConfig["CollectedItems"] or {}
 		if EID.SaveGame and savedEIDConfig["SaveGameNumber"] > 0 then
@@ -1879,19 +1901,19 @@ function EID:OnGameStart(isSave)
 			EID.UsedPillColors = savedEIDConfig["UsedPillColors"] or {}
 			EID.absorbedItems = savedEIDConfig["AbsorbedItems"] or {}
 		end
-		
+
 		if EID.isRepentance then
 			EID.BoC.BagItems = {}
 			EID.BoC.LearnedRecipes = {}
 			EID.CraneItemType = {}
 			EID.flipItemPositions = {}
-			
+
 			if isSave then
 				EID.BoC.BagItems = savedEIDConfig["BagContent"] or {}
 				EID.BoC.LearnedRecipes = savedEIDConfig["BagLearnedRecipes"] or {}
 				EID.BoC.RoomQueries = savedEIDConfig["BagFloorContent"] or {}
 				EID.CraneItemType = savedEIDConfig["CraneItemType"] or {}
-				
+
 				-- turn list back into dict because json cant save dict indices.
 				local flipItemTable = {}
 				for _, v in ipairs(savedEIDConfig["FlipItemPositions"]) do
@@ -1935,7 +1957,7 @@ function EID:OnGameStart(isSave)
 		EID.UsedPosition = Vector(EID.Config["XPosition"], EID.Config["YPosition"])
 		EID.Scale = EID.Config["Size"]
 		EID.ItemReminderSelectedCategory = EID.Config["ItemReminderDisplayMode"] == "NoOverview" and 1 or 0
-		
+
 		EID:AdjustLanguageConfigSetting()
 		EID:fixDefinedFont()
 		EID:loadFont(EID.modPath .. "resources/font/eid_"..EID.Config["FontType"]..".fnt")

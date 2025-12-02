@@ -986,13 +986,9 @@ EID.descriptions[languageCode].PurityBoosts = {[0] = "↑ Dégâts {{ColorLime}}
 EID.descriptions[languageCode].CrookedPennyHeads = "Face"
 EID.descriptions[languageCode].CrookedPennyTails = "Pile"
 
-EID.descriptions[languageCode].LuckModifier = "{1}% à {2} Chance"
-
 EID.descriptions[languageCode].CollectionPageInfo = "Cet objet n'a encore jamais été ramassé !"
 
 EID.descriptions[languageCode].BlackFeatherInformation = "{{ColorSilver}}({1} objets : Dégâts {{ColorLime}}+{2}{{ColorSilver}})"
-
-EID.descriptions[languageCode].SingleUseInfo = "{{Warning}} USAGE UNIQUE {{Warning}}"
 
 -- Find/replace pairs for changing "+1 Health" to "+1 Soul Heart" for soul health characters, or nothing at all for The Lost
 -- {1} = number of hearts, {pluralize} = plural character
@@ -1325,4 +1321,3 @@ EID.descriptions[languageCode].CharacterInfo = {
 	[16] = {"Le Délaissé", "Attaque au corps-à-corps#Charger l'attaque lance l'os#Ne peut avoir que 6 cœurs d'os# {{ButtonRT}} passe à l'Âme"},
 	[17] = {"L'Âme", "Peut voler#Tire des larmes spectrales#Ne peut avoir que 6 cœurs d'âme/noirs#Le Corps bloque les projectiles ennemis et empêche l'Âme de trop s'éloigner# {{ButtonRT}} passe au Corps"},
 }
-

@@ -19,6 +19,7 @@ EID.descriptions[languageCode].alternativeLanguageCodes = {"turkish", "tr"}
 -- Fonts to be used with this language pack
 EID.descriptions[languageCode].fonts = EID.descriptions["en_us"].fonts
 
+
 ---------- Collectibles ----------
 EID.descriptions[languageCode].collectibles={
 	{"1", "Üzgün Soğan", "↑ +0.7 Gözyaşı"},

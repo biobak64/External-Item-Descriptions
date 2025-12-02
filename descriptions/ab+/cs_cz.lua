@@ -19,7 +19,6 @@ EID.descriptions[languageCode].alternativeLanguageCodes = {"czech", "cs"}
 -- Fonts to be used with this language pack
 EID.descriptions[languageCode].fonts = EID.descriptions["en_us"].fonts
 
----------- Collectibles ----------
 EID.descriptions[languageCode].collectibles={
 	{"1", "Smutná Cibulka", "↑ {{Tears}} +0.7 Více Slz"},
 	{"2", "Vnitřní Oko", "Trojitý výstřel#↓ {{Tears}} Méně Slz"},
@@ -1078,16 +1077,12 @@ EID.descriptions[languageCode].VoidNames = {"Rychlost", "Slzy", "Poškození", "
 
 EID.descriptions[languageCode].CollectionPageInfo = "Tento předmět je potřeba sebrat, aby se ukázal ve tvojí sbírce!"
 
-EID.descriptions[languageCode].SingleUseInfo = "{{Warning}} JEDNO POUŽITÍ {{Warning}}"
-
 EID.descriptions[languageCode].PurityBoosts = {[0] = "↑ {{Damage}} +4 Poškození", "↑ {{Tears}} -4 Zpoždění slz", "↑ {{Speed}} +0.5 Rychlost", "↑ {{Range}} +7.5 Rozsah#↑ +1 Výška slz"}
 
 EID.descriptions[languageCode].CrookedPennyHeads = "Panna"
 EID.descriptions[languageCode].CrookedPennyTails = "Orel"
 
 EID.descriptions[languageCode].BlackFeatherInformation = "{{ColorLime}}{1}{{CR}} aktuálně držené předměty (+{2} poškození)"
-
-EID.descriptions[languageCode].LuckModifier = "{1}% šance při {2} štěstí"
 
 EID.descriptions[languageCode].MCM = {
 	DemoObjectName = "Demo Jméno Objektu",

@@ -60,7 +60,8 @@ def addUpdatedTables(languageCode, dlc):
     if dlc != "ab+":
         # Add language table
         lua.execute('EID.descriptions["'+languageCode+'"] = {}')
-
+        lua.execute('EID.descriptions["'+languageCode+'"].ModularDescriptions = {FullMapping = {}}') # DEBUG function for modular descriptions
+    
         # Add metatable to create missing tables on the fly
         lua.execute('setmetatable(EID.descriptions["'+languageCode+'"], {\
             __index = function(tbl, key)\
@@ -121,6 +122,11 @@ for dlc in dlcs:
     g = lua.globals()
     addUpdatedTables("en_us", dlc)
 
+    # init game enums
+    enumsFile = glob.glob(os.path.dirname(SCRIPT_PATH)+"/**/enums_rep+.lua", recursive=True)[0]
+    print("reading:", enumsFile)
+    lua.execute(open(enumsFile, "r", encoding="UTF-8").read())
+
     # Read English language files first
     englishFile = glob.glob(SOURCE_MOD_DIRECTORY+"/**/"+dlc+"/en_us.lua", recursive=True)[0]
     print("reading:", englishFile)
@@ -137,7 +143,7 @@ for dlc in dlcs:
         langFiles += glob.glob(SOURCE_MOD_DIRECTORY+"/**/"+dlc+"/*.lua", recursive=True)
     # Read other language files
     for file in langFiles:
-        if "en_us" not in file and "transformations" not in file:
+        if "en_us" not in file and "transformations" not in file and "item_data" not in file:
             languageCode = os.path.basename(file).replace(".lua","")
             print("reading:",file)
             addUpdatedTables(languageCode, dlc)

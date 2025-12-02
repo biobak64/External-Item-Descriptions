@@ -20,7 +20,6 @@ EID.descriptions[languageCode].alternativeLanguageCodes = {"romanian", "ro"}
 EID.descriptions[languageCode].fonts = {{name="default"}, {name="inverted"}, {name="borderless"}}
 
 ---------- Collectibles ----------
-
 EID.descriptions[languageCode].collectibles={
 	{"1", "Ceapa Tristă", "↑ {{Tears}} +0.7 Viteză de atac"}, -- The Sad Onion
 	{"2", "Ochiul Interior", "↓ {{Tears}} x0.48 Viteză de atac#↓ {{Tears}} +3 Întârziere a lacrimilor #Isaac trage cu 3 lacrimi odată"}, -- The Inner Eye
@@ -1339,6 +1338,3 @@ EID.descriptions[languageCode].ConditionalDescs = {
 	["5.300.10"] = "Teleports Isaac to a random room if there's no Shop", -- IX - The Hermit (Womb and below)
 	
 }
-
-
-

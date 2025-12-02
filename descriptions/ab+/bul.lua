@@ -19,6 +19,7 @@ EID.descriptions[languageCode].alternativeLanguageCodes = {"bulgarian", "bg"}
 -- Fonts to be used with this language pack
 EID.descriptions[languageCode].fonts = EID.descriptions["en_us"].fonts
 
+
 ---------- Collectibles ----------
 EID.descriptions[languageCode].collectibles={
 	{"1", "Тъжният лук", "↑ {{Tears}} +0.7 честота на стреляне"},
@@ -881,7 +882,6 @@ EID.descriptions[languageCode].VoidNames = {"{1} скорост", "{1} чест�
 EID.descriptions[languageCode].CollectionPageInfo = "Тази вещ трябва да се вземе за списъка с вещи в менюто!"
 
 EID.descriptions[languageCode].SingleUseInfo = "{{Warning}} Само едно използване {{Warning}}"
-
 
 EID.descriptions[languageCode].MCM = {
 	DemoObjectName = "Примерно име на вещ",

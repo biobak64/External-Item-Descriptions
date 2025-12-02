@@ -19,7 +19,6 @@ EID.descriptions[languageCode].alternativeLanguageCodes = {"ukrainian", "uk"}
 -- Fonts to be used with this language pack
 EID.descriptions[languageCode].fonts = {{name="default"}, {name="inverted"}, {name="borderless"}}
 
-
 ---------- Collectibles ----------
 EID.descriptions[languageCode].collectibles={
 	{"1", "Сумна цибуля", "↑ {{Tears}} +0.7 Темп Стрільби збільшено"},

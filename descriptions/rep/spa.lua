@@ -10,6 +10,8 @@
 
 local languageCode = "spa"
 
+EID.descriptions[languageCode].ModularDescriptions.FullMapping.Exception = "(excepto las Habitaciones {{SuperSecretRoom}} Súper / {{UltraSecretRoom}} Ultra Secretas)"
+
 ---------- Collectibles ----------
 
 local repCollectibles={
@@ -865,21 +867,21 @@ local repTrinkets={
 	[10] = {"10", "Gusano Ondulante", "↑ {{Tears}} Lágrimas +0.4#Lágrimas espectrales#Las lágrimas se mueven en ondas"}, -- Wiggle Worm
 	[11] = {"11", "Gusano Circular", "↑ {{Tears}} Lágrimas +0.47#Lágrimas espectrales#Las lágrimas se mueven en espiral a gran velocidad"}, -- Ring Worm
 	[14] = {"14", "Callo", "Otorga inmunidad a las espinas de suelo y al fluido#{{Warning}} No previene el daño al tocar las espinas especiales en {{SacrificeRoom}} la sala de Sacrificio y {{Collectible692}} la sala del Diablo"}, -- Callus
-	[15] = {"15", "Roca de la suerte", "{{Coin}} 33% de probabilidad de generar monedas al destruir rocas"}, -- Lucky Rock
-	[16] = {"16", "Uña del pie de Mamá", "El Pie de Mamá pisoteará un lugar aleatorio de la habitación cada 20 segundos"}, -- Mom's Toenail
-	[19] = {"19", "Clip de Papel", "{{GoldenChest}} Permite abrir los cofres dorados sin usar llaves#{{MegaChest}} Los mega cofres seguirán requeriendo llaves para abrirse"}, -- Paper Clip
+	[15] = {"15", "Roca de la suerte", "{{Coin}} 33% de probabilidad de generar una moneda al destruir rocas"}, -- Lucky Rock
+	[16] = {"16", "Uña del pie de Mamá", "{{MomBossSmall}} El Pie de Mamá pisoteará un lugar aleatorio de la habitación cada 20 segundos"}, -- Mom's Toenail
+	[19] = {"19", "Clip de Papel", "{{GoldenChest}} Permite abrir los Cofres Dorados sin usar llaves#{{MegaChest}} Los Mega Cofres aún necesitan llaves para abrirse"}, -- Paper Clip
 	[24] = {"24", "Moneda de Trasero", "{{Coin}} 20% de probabilidad de generar una moneda al destruir una caca#Soltarás un pedo al recoger una moneda#{{Poison}} Los pedos empujan y envenenan a los enemigos"}, -- Butt Penny
 	[25] = {"25", "Dulce misterioso", "Generas una caca o sueltas un pedo cada 30 segundos#Los pedos infligen 6 de daño y empujan a los proyectiles"}, -- Mysterious Candy
 	[26] = {"26", "Gusano Cuadrado", "↑ {{Tears}} Lágrimas +0.4#↑ {{Range}} Alcance +1.5#Lágrimas espectrales#Las lágrimas se mueven en ángulos"}, -- Hook Worm
 	[32] = {"32", "Monguis", "25% de probabilidad de activar un efecto de hongo aleatorio para la habitación actual"}, -- Liberty Cap
-	[33] = {"33", "Cordón umbilical", "Al tener medio o ningún corazón rojo:#{{Collectible100}} Otorga un pequeño Steven#{{Collectible318}} 30% de probabilidad de otorgar un familiar Géminis al recibir daño#{{Luck}} 100% de probabilidad con 35 de suerte"}, -- Umbilical Cord
+	[33] = {"33", "Cordón umbilical", "Al tener medio corazón rojo o menos:#{{Collectible100}} Otorga un pequeño Steven#{{Collectible318}} 30% de probabilidad de otorgar un familiar Géminis al recibir daño#{{Luck}} 100% de probabilidad con 35 de suerte"}, -- Umbilical Cord
 	[39] = {"39", "Cáncer", "↑ {{Tears}} Lágrimas +1"}, -- Cancer
 	[48] = {"48", "Una Página Faltante", "Al recibir daño, 5% de probabilidad de infligir 80 de daño a todos los enemigos en la habitación#{{BlackHeart}} Los corazones negros y los efectos similares al Necronomicon reciben +40 de daño extra"}, -- A Missing Page
 	[49] = {"49", "Moneda Sangrienta", "{{HalfHeart}} 25% de probabilidad de generar medio corazón al recoger monedas#Mayor probabilidad al recoger monedas de mayor valor"}, -- Bloody Penny
 	[50] = {"50", "Moneda Quemada", "{{Bomb}} 25% de probabilidad de generar una bomba al recoger monedas#Mayor probabilidad al recoger monedas de mayor valor"}, -- Burnt Penny
 	[51] = {"51", "Moneda Plana", "{{Key}} 25% de probabilidad de generar una llave al recoger monedas#Mayor probabilidad al recoger monedas de mayor valor"}, -- Flat Penny
 	[52] = {"52", "Moneda Falsificada", "{{Coin}} 50% de probabilidad de incrementar +1 el valor de las monedas al recogerlas#Mayor probabilidad al recoger monedas de mayor valor"}, -- Counterfeit Penny
-	[61] = {"61", "La Mano izquierda", "{{RedChest}} Reemplaza todos los cofres por cofres rojos#No convierte cofres que ya han sido generados"}, -- La Mano izquierda
+	[61] = {"61", "La Mano izquierda", "{{RedChest}} Reemplaza todos los cofres por Cofres Rojos#No convierte cofres que ya han sido generados"}, -- The Left Hand
 	[63] = {"63", "Tijeras de Seguridad", "{{Bomb}} Convierte las bombas troll en bombas recolectables#Permite recoger Giga Bombas"}, -- Safety Scissors
 	[65] = {"65", "Gusano Estirado", "↑ {{Range}} Alcance +3"}, -- Tape Worm
 	[66] = {"66", "Gusano Perezoso", "↓ {{Shotspeed}} Vel. de disparo -0.5"}, -- Lazy Worm
@@ -894,8 +896,8 @@ local repTrinkets={
 	[100] = {"100", "Bombilla Vibrante", "Otorga al tener un objeto activo cargado:#↑ {{Speed}} Velocidad +0.25#↑ {{Tears}} Lágrimas +0.2#↑ {{Damage}} Daño +0.5#↑ {{Range}} Alcance +0.75#↑ {{Shotspeed}} Vel. de lágrimas +0.1#↑ {{Luck}} Suerte +1"}, -- Vibrant Bulb
 	[101] = {"101", "Bombilla Muerta", "Otorga al tener un objeto activo descargado:#↑ {{Speed}} Velocidad +0.5#↑ {{Tears}} Lágrimas +0.5#↑ {{Damage}} Daño +1.5#↑ {{Range}} Alcance +1.5#↑ {{Shotspeed}} Vel. de lágrimas +0.3#↑ {{Luck}} Suerte +2"}, -- Dim Bulb
 	[107] = {"107", "Corazón de Cuervo", "{{Heart}} Los corazones rojos recibirán el daño antes que los de alma o negros#{{Warning}} El daño a corazones rojos reduce la probabilidad de encontrar salas del Diablo/Ángel"}, -- Crow Heart
-	[110] = {"110", "Dólar de Plata", "{{Shop}} Las tiendas aparecerán en el Útero y en el Cadaver"}, -- Silver Dollar
-	[111] = {"111", "Corona Sangrienta", "{{TreasureRoom}} Las salas del tesoro aparecerán en el Útero y en el Cadaver"}, -- Bloody Crown
+	[110] = {"110", "Dólar de Plata", "{{Shop}} Aparecerán tiendas en el Útero y en el Cadaver"}, -- Silver Dollar
+	[111] = {"111", "Corona Sangrienta", "{{TreasureRoom}} Aparecerán salas del tesoro en el Útero y en el Cadaver"}, -- Bloody Crown
 	[119] = {"119", "Célula madre", "{{HealingRed}} Cura la mitad de tus corazones rojos/de hueso al entrar a un nuevo piso#{{HealingRed}} Cura medio corazón como mínimo"}, -- Stem Cell
 	[128] = {"128", "Hueso del Dedo", "{{EmptyBoneHeart}} 4% de probabilidad de obtener un corazón de hueso al recibir daño"}, -- Finger Bone
 	[129] = {"129", "Rompemandíbulas", "{{Damage}} 10% de probabilidad de disparar dientes#Los dientes infligen 3.2 veces tu daño#{{Luck}} 100% de probabilidad con 9 de suerte"}, -- Jawbreaker
@@ -903,13 +905,13 @@ local repTrinkets={
 	[131] = {"131", "Moneda bendecida", "{{HalfSoulHeart}} 17% de probabilidad de generar medio corazón de alma al recoger monedas#Mayor probabilidad al recoger monedas de mayor valor"}, -- Blessed Penny
 	[132] = {"132", "Jeringa rota", "25% de probabilidad de activar un efecto de jeringa aleatorio por habitación"}, -- Broken Syringe
 	[133] = {"133", "Mecha corta", "{{Bomb}} Las bombas explotarán más rápido"}, -- Short Fuse
-	[134] = {"134", "Frijol Gigante", "Aumenta el tamaño de los pedos"}, -- Gigante Bean
+	[134] = {"134", "Frijol Gigante", "{{Poison}} Aumenta el tamaño de los pedos"}, -- Gigante Bean
 	[135] = {"135", "Un encendedor", "{{Burning}} 20% de probabilidad de incendiar enemigos aleatorios al entrar en una habitación"}, -- A Lighter
-	[136] = {"136", "Candado roto", "Las puertas, candados y cofres dorados se pueden abrir con explosiones#También puede abrir una \"Puerta Extraña\" en las \"Profundidades II\""}, -- Broken Padlock
+	[136] = {"136", "Candado roto", "{{Bomb}} Permite abrir Puertas, Candados y Cofres Dorados con explosiones#También permite abrir una \"Puerta Extraña\" en las \"Profundidades II\""}, -- Broken Padlock
 	[137] = {"137", "Nomeolvides", "Al bajar a una nueva planta, se generan hasta cuatro recolectables no obtenidos de la planta anterior"}, -- Myosotis
 	[138] = {"138", "'M", "Usar un objeto activo lo reemplaza por otro"}, -- 'M
 	[139] = {"139", "Talismán gota", "{{Luck}} Suerte +4 para los efectos de lágrimas basados en la suerte"}, -- Teardrop Charm
-	[140] = {"140", "Manzana de Sodoma", "{{Heart}} Recoger corazones rojos puede convertirlos en arañas azules#Funciona incluso al tener la salud al maximo#Puede convertir corazones necesarios para curarte"}, -- Apple of Sodom
+	[140] = {"140", "Manzana de Sodoma", "{{Heart}} 50% de probabilidad al recoger corazones rojos de convertirlos en arañas azules#100% de probabilidad al tener la salud al maximo#Puede convertir corazones necesarios para curarte"}, -- Apple of Sodom
 	[141] = {"141", "Canción de cuna olvidada", "Duplica la velocidad de disparo de los familiares"}, -- Forgotten Lullaby
 	[142] = {"142", "Fe de Beth", "{{Collectible584}} Al inicio de cada planta, genera 4 fuegos fatuos del Libro de virtudes"}, -- Beth's Faith
 	[143] = {"143", "Condensador viejo", "Evita que el objeto activo se cargue al completar salas#{{Battery}} 20% de probabilidad de generar una batería al limpiar la habitación#{{Luck}} 33% de probabilidad con 5 de suerte"}, -- Old Capacitor
@@ -923,8 +925,8 @@ local repTrinkets={
 	[151] = {"151", "Lima", "Retrae todas las espinas, volviéndolas inofensivas#{{CursedRoom}} Afecta a las salas malditas, los cofres trampa y cualquier obstaculo con espinas"}, -- Flat File
 	[152] = {"152", "Lente de telescopio", "{{PlanetariumChance}} +9% de probabilidad de planetario#+15% Adicionál si aún no has entrado en uno#{{Planetarium}} Los planetarios ahora aparecen en el Útero y en el Cadaver"}, -- Telescope Lens
 	[153] = {"153", "Mechón de Mamá", "25% de probabilidad de otorgar el efecto de un objeto de Mamá aleatorio por habitación"}, -- Mom's Lock
-	[154] = {"154", "Bolsa de dados", "50% de probabilidad por habitación de otorga un consumible temporal de dado#El dado desaparece al cambiar de habitación#El dado no ocupa un lugar de consumible"}, -- Dice Bag
-	[155] = {"155", "Corona sagrada", "Genera una {{TreasureRoom}} habitación del tesoro y una {{Shop}} tienda en la Catedral"}, -- Holy Crown
+	[154] = {"154", "Bolsa de dados", "50% de probabilidad de otorgar un dado consumible por habitación#El dado desaparece al cambiar de habitación#El dado no ocupa un lugar de consumible"}, -- Dice Bag
+	[155] = {"155", "Corona sagrada", "Genera una {{TreasureRoom}} sala del tesoro y una {{Shop}} tienda en la Catedral"}, -- Holy Crown
 	[156] = {"156", "Beso de mamá", "{{Heart}} +1 Contenedor de corazón al tenerlo"}, -- Mother's Kiss
 	[157] = {"157", "Carta rota", "Cada 15 disparos, suela una lágrima de {{Collectible149}} Ipecac + una lágrima de {{Collectible5}} Mi Reflejo de alto alcance"}, -- Torn Card
 	[158] = {"158", "Bolsillo roto", "Suelta 2 de tus monedas, llaves y bombas al recibir daño#Los recolectables pueden ser reemplazados por variantes de mayor valor"}, -- Torn Pocket
@@ -942,20 +944,20 @@ local repTrinkets={
 	[170] = {"170", "Llave de cristal", "{{Collectible580}} 33% de probabilidad de crear una habitación de Llave Roja al limpiar una habitación#Menor probabilidad al estar en una habitación de Llave Roja"}, -- Crystal Key
 	[171] = {"171", "Regateo de Keeper", "{{DevilRoom}} 50% de probabilidad de que los pactos del diablo cuesten monedas en lugar de corazones"}, -- Keeper's Bargain
 	[172] = {"172", "Moneda maldita", "Recoger una moneda te teletransporta a una habitación aleatoria#Puede teletransportarte a habitaciones secretas"}, -- Cursed Penny
-	[173] = {"173", "Tu alma", "{{DevilRoom}} Permite tomar objetos de pacto del Diablo gratis#{{Warning}} Tomar objetos de pacto aún afectará las probabilidades de pactos de Ángel"}, -- Your Soul
+	[173] = {"173", "Tu alma", "{{DevilRoom}} Permite llevarse un objeto de pacto del Diablo gratis#{{Warning}} Tomar objetos de pacto afectará las probabilidades de encontrar salas de Ángel"}, -- Your Soul
 	[174] = {"174", "Imán de número", "{{DevilChance}} +10% de probabilidad de pacto del diablo#Evita que Krampus aparezca en salas del Diáblo#Las habitaciónes del Diáblo seran mejoradas con mas pactos, corazones negros y enemigos"}, -- Number Magnet
-	[175] = {"175", "Llave extraña", "Abre el pasaje hacia ??? (Vientre azul) independientemente del tiempo#{{Collectible297}} Usar la Caja de Pandora consume la llave y genera 6 objetos de grupos aleatorias"}, -- Strange Key
-	[176] = {"176", "Mini coágulo", "Genera un coágulo familiar que imita tus movimientos#Copia tus estadisticas, tus efectos de lágrima y posee un 35% de tu daño#Se regenera cada habitación"}, -- Lil Clot
+	[175] = {"175", "Llave extraña", "Abre el pasaje hacia \"???\" (Vientre azul) sin importar el tiempo#{{Collectible297}} La Caja de Pandora consume la llave y genera 6 objetos de grupos aleatorios"}, -- Strange Key
+	[176] = {"176", "Mini coágulo", "Genera un coágulo que imita tus movimientos#Copia tus estadisticas, tus efectos de lágrima y posee un 35% de tu daño#Se regenera cada habitación"}, -- Lil Clot
 	[177] = {"177", "Tatuaje temporal", "{{Chest}} Genera un cofre al completar una {{ChallengeRoom}} sala de desafío#{{BossRushRoom}} Genera un objeto al completar una sala de desafíos de jefe"}, -- Temporary Tattoo
 	[178] = {"178", "M80 tragado", "50% de probabilidad de explotar al recibir daño#No destruye máquinas de donación de sangre ni confesionarios, pero suelta recolectables como si lo hubiera hecho"}, -- Swallowed M80
 	[179] = {"179", "RC Remoto", "Los familiares imitan tus movimientos en lugar de seguirte#Soltar el trinket hará que se queden en el último lugar que estaban"}, -- RC Remote
 	[180] = {"180", "Alma encontrada", "Familiar que imita tus movimientos y dispara lágrimas espectrales#Posee tus estadisticas, efectos e inflige el 50% de tu daño#Muere de un golpe#Reaparece tras cada piso"}, -- Found Soul
-	[181] = {"181", "Paquete de expansión", "Usar el objeto activo, tambien activará el efecto de un objeto activo aleatorio de 1-2 cargas"}, -- Expansion Pack
-	[182] = {"182", "Esencia de Beth", "Entrar a una {{AngelRoom}} habitación de ángel generará 5 fuegos fatuos#25% de probabilidad de generar un fuego al dar dinero a los mendigos"}, -- Beth's Essence
+	[181] = {"181", "Paquete de expansión", "Tu objeto activo obtendrá el efecto aleatorio de un objeto activo adicional de 1-2 cargas"}, -- Expansion Pack
+	[182] = {"182", "Esencia de Beth", "Entrar a una {{AngelRoom}} Sala del Ángel generará 5 fuegos fatuos#25% de probabilidad de generar un fuego al dar dinero a los mendigos"}, -- Beth's Essence
 	[183] = {"183", "Los gemelos", "50% de probabilidad de añadir o duplicar un familiar por habitación#Otorga un {{Collectible8}} Hermano Bobby o una {{Collectible67}} Hermana Maggy si no tienes familiares"}, -- The Twins
 	[184] = {"184", "Papeles de adopción", "{{Shop}} Las tiendas venden familiares por 10 monedas"}, -- Adoption Papers
 	[185] = {"185", "Pata de grillo", "17% de probabilidad de generar una langosta aleatoria al matar a un enemigo"}, -- Cricket Leg
-	[186] = {"186", "Mejor amigo de Apolión", "{{Collectible706}} Otorga 1 langosta de Abismo"}, -- Apollyon's Best Friend
+	[186] = {"186", "Mejor amigo de Apolión", "{{Collectible706}} Otorga una langosta de Abismo"}, -- Apollyon's Best Friend
 	[187] = {"187", "Lentes rotos", "{{TreasureRoom}} 50% de probabilidad de añadir un objeto adicional misterioso a la habitación del tesoro#50% de probabilidad de revelar el objeto misterioso en la ruta alternativa"}, -- Broken Glasses
 	[188] = {"188", "Cubo de hielo", "20% de probabilidad de petrificar a enemigos aleatorios al entrar en una habitación#{{Freezing}} Matar a un enemigo petrificado lo congela"}, -- Ice Cube
 	[189] = {"189", "Sello de Baphomet", "Matar a un enemigo otorga un escudo durante un segundo#Matar más enemigos aumenta la duración del escudo"}, --  Sigil of Baphomet
@@ -969,38 +971,88 @@ EID.descriptions[languageCode].quadrupledTrinket = "¡Efecto cuadruplicado!"
 -- Most trinkets that can be doubled or tripled just have the numbers in their description multiplied
 -- A few trinkets have odd edge cases where their effect completely changes, or is different depending on if it's Mom's Box or Golden
 EID.descriptions[languageCode].goldenTrinketEffects = {
+	-- Swallowed Penny
+	[1] = { "una moneda", "2 {{ColorWhite}}monedas", "3 {{ColorWhite}}monedas" },
+	-- AAA Battery
+	[3] = { "una carga", "2 {{ColorWhite}}cargas", "3 {{ColorWhite}}cargas" },
 	-- Broken Remote (replace with Teleport 2.0 info)
-	[4] = { "{{Collectible419}} Usar un objeto activo te teletransporta hacia {{ColorGold}}una habitación sin completar{{CR}}#Jerarquía: {{Room}}>{{BossRoom}}>{{SuperSecretRoom}}>{{Shop}}>{{TreasureRoom}}>{{SacrificeRoom}}> {{DiceRoom}}>{{Library}}>{{CursedRoom}}>{{MiniBoss}}>{{ChallengeRoom}}{{BossRushRoom}}>{{IsaacsRoom}}{{BarrenRoom}}> {{ArcadeRoom}}>{{ChestRoom}}>{{Planetarium}}>{{SecretRoom}}>{{DevilRoom}}{{AngelRoom}}>{{ErrorRoom}}"}, -- Teleport 2.0
+	[4] = { "{{Collectible419}} Usar un objeto activo te teletransporta a {{ColorGold}}una habitación sin completar{{CR}}#Jerarquía: {{Room}}>{{BossRoom}}>{{SuperSecretRoom}}>{{Shop}}>{{TreasureRoom}}>{{SacrificeRoom}}> {{DiceRoom}}>{{Library}}>{{CursedRoom}}>{{MiniBoss}}>{{ChallengeRoom}}{{BossRushRoom}}>{{IsaacsRoom}}{{BarrenRoom}}> {{ArcadeRoom}}>{{ChestRoom}}>{{Planetarium}}>{{SecretRoom}}>{{DevilRoom}}{{AngelRoom}}>{{ErrorRoom}}" }, -- Teleport 2.0
 	-- Purple Heart 
-	[5] = { "Duplica", "Cuadruplica" },
+	[5] = { "Duplica", "Triplica", "Cuadruplica" },
 	-- Broken Magnet (find+replace): find Phrase #1 in the localized description, change it to Phrase #2 for doubled
 	[6] = { "las monedas", "{{CR}}los {{ColorGold}}recolectables" },
 	-- Rosary Bead append
 	[7] = { "{{Collectible72}} Se añade el rosario a todos los grupos de objetos" },
+	-- Cartridge
+	[8] = { "¡Probabilidad Doble!", "¡Probabilidad Doble!", "¡Probabilidad triple!" },
 	-- Golden Store Credit: full replace
 	[13] = { "{{Shop}} {{ColorGold}}Probabilidad de tomar los objetos en la tienda de forma gratuita{{CR}}#Probabilidad de convertirse en una {{Trinket13}} Tarjeta de crédito normal tras cada compra" },
 	-- Lucky Rock append (Gold / Mom's Box / Both)
-	[15] = { "{{Coin}} Las rocas podrán soltar 2 monedas", "{{Coin}} Las rocas podrán soltar 2 monedas", "{{Coin}} Las rocas podrán soltar monedas" },
+	[15] = { "{{Coin}} Las rocas podrán soltar 2 monedas", "{{Coin}} Las rocas podrán soltar 2 monedas", "{{Coin}} Las rocas podrán soltar 3 monedas" },
+	-- Monkey Paw
+	[20] = { "un corazón negro", "2 {{CR}}corazones negros", "3 {{CR}}corazones negros" },
 	-- Golden Mysterious Candy makes Golden Poop
 	[25] = { "caca", "caca dorada" },
-	-- Golden Mysterious Candy makes Golden Poop
-	[46] = { "{{HalfHeart}} Medio corazón", "{{Heart}} Un corazón", "{{Heart}} Un corazón y medio" },
+	-- Fish Head
+	[29] = { "una mosca azul", "2 {{CR}}moscas azules", "3 {{CR}}moscas azules" },
+	-- Isaac's Fork (find+replace): find Phrase #1 in the localized description, change it to Phrase #2 or 3 for doubled/tripled
+	[46] = { "medio corazón", "un corazón", "un corazón y medio" },
 	-- Tick (replace): A full replacement for Golden / Mom's Box / Both, as the Golden version can be removed and only one effect is tripled
 	[53] = {
 		"{{HealingRed}} Cura {{ColorGold}}2{{CR}} Corazones rojos al entrar a una {{BossRoom}} Sala del Jefe#{{CR}}Reduce un {{ColorGold}}30{{CR}}% la salud del jefe#{{ColorGold}}Puede ser soltado",
 		"{{HealingRed}} Cura {{ColorGold}}2{{CR}} Corazones rojos al entrar a una {{BossRoom}} Sala del Jefe#{{CR}}Reduce un {{ColorGold}}30{{CR}}% la salud del jefe#{{Warning}} Este trinket no puede ser soltado#Solo puedes deshacerte de él con {{Trinket41}} La cerilla o tragándolo",
 		"{{HealingRed}} Cura {{ColorGold}}3{{CR}} Corazones rojos al entrar a una {{BossRoom}} Sala del Jefe#{{CR}}Reduce un {{ColorGold}}30{{CR}}% la salud del jefe#{{ColorGold}}Puede ser soltado",
 	},
+	-- Maggy's Faith
+	[55] = {
+		"{{Heart}} +1 {{ColorGold}}Contenedor de Corazón{{ColorWhite}} al cambiar de piso",
+		"{{Heart}} +1 {{ColorGold}}Contenedor de Corazón{{ColorWhite}} al cambiar de piso",
+		"{{Blank}} Otorga al cambiar de piso:#{{Heart}} {{ColorGold}}+1 Contenedor de Corazón#{{EternalHeart}} +1 Corazón Eterno"
+	},
 	-- Rainbow Worm (append): With Mom's Box, it gives 2 copies of the temp worm, and doubles 1 of those copies, for triple effect
 	[64] = { "{{ArrowUp}} Duplíca los aumentos de estadísticas", "Triplíca los aumentos de estadísticas", "Cuadruplíca los aumentos de estadísticas", },
+	-- Lice
+	[70] = { "una araña azul", "2 {{ColorWhite}}arañas azules", "3 {{ColorWhite}}arañas azules" },
+	-- Watch Battery
+	[72] = { "una carga", "2 {{ColorWhite}}cargas", "3 {{ColorWhite}}cargas" },
 	-- Error (append): Same behavior as Rainbow Worm
 	[75] = { "Duplica el efecto del trinket, de ser posible", "Triplica el efecto del trinket, de ser posible", "Cuadruplica el efecto del trinket, de ser posible", },
+	-- Second Hand
+	[78] = { "Duplica", "Triplica", "Cuadruplica" },
+	-- Blind Rage
+	[81] = { "Duplica", "Cuadruplica", "Sextuplica" },
+	-- Karma
+	[85] = {
+		"{{DonationMachine}} Al usar una Máquina de Donación, 33% de probabilidad de:#{{HealingRed}} Curar {{ColorGold}}2{{CR}} corazones rojos {{ColorSilver}}(40%)#{{Coin}} Generar {{ColorGold}}2{{CR}} monedas {{ColorSilver}}(40%)#{{Luck}} Suerte +{{ColorGold}}2 {{ColorSilver}}(15%)#{{Beggar}} Generar un mendigo {{ColorSilver}}(5%)",
+		"{{DonationMachine}} Al usar una Máquina de Donación, 33% de probabilidad de:#{{HealingRed}} Curar {{ColorGold}}2{{CR}} corazones rojos {{ColorSilver}}(40%)#{{Coin}} Generar {{ColorGold}}2{{CR}} monedas {{ColorSilver}}(40%)#{{Luck}} Suerte +{{ColorGold}}2 {{ColorSilver}}(15%)#{{Beggar}} Generar un mendigo {{ColorSilver}}(5%)",
+		"{{DonationMachine}} Al usar una Máquina de Donación, 33% de probabilidad de:#{{HealingRed}} Curar {{ColorGold}}3{{CR}} corazones rojos {{ColorSilver}}(40%)#{{Coin}} Generar {{ColorGold}}3{{CR}} monedas {{ColorSilver}}(40%)#{{Luck}} Suerte +{{ColorGold}}3 {{ColorSilver}}(15%)#{{Beggar}} Generar un mendigo {{ColorSilver}}(5%)"
+	},
+	-- Lil' Larva
+	[86] = { "una mosca azul", "2 {{ColorWhite}}moscas azules", "3 {{ColorWhite}}moscas azules" },
 	-- NO!
 	[88] = { "Evita que aparezcan objetos de calidad {{Quality0}}" },
+	-- Rotten Penny
+	[126] = { "una mosca azul", "2 {{ColorWhite}}moscas azules", "3 {{ColorWhite}}moscas azules" },
+	-- Mother's Kiss
+	[156] = { "+1 Contenedor", "+2 {{ColorWhite}}Contenedores", "+3 {{ColorWhite}}Contenedores" },
 	-- Gilded Key (Golden version only): it doesn't give a key. bug that will get fixed (maybe it'll give a Golden Key?)
 	[159] = { "{{GoldenChest}} Reemplaza todos los cofres (excepto los viejos y megacofres) con cofres dorados#Los cofres dorados pueden contener cartas, píldoras y trinkets extra" },
+	-- Lucky Bag
+	[160] = { "un saco", "2 {{ColorWhite}}sacos", "3 {{ColorWhite}}sacos" },
+	-- Dingleberry
+	[163] = { "una caquita amistosa", "2 {{ColorWhite}}caquitas amistosas", "2 {{ColorWhite}}caquitas amistosas" },
+	-- Ring Cap
+	[164] = { "una bomba adicional", "2 {{ColorWhite}}bombas adicionales", "3 {{ColorWhite}}bombas adicionales" },
+	-- Empty Heart
+	[168] = { "1 corazón", "2 {{ColorWhite}}corazones", "3 {{ColorWhite}}corazones" },
+	-- Child's Drawing
+	[169] = { "1 objeto", "2 {{ColorWhite}}objetos" },
+	-- Lil' Clot
+	[176] = { "un coágulo que imita", "2 {{ColorWhite}}coágulos que imitan", "3 {{ColorWhite}}coágulos que imitan" },
 	-- The Twins
 	[183] = { "Podrá copiar/otorgar 2 familiares", "Podrá copiar/otorgar 2 familiares", "Podrá copiar/otorgar 3 familiares" },
+	-- Apollyon's Best Friend
+	[186] = { "una langosta", "2 {{ColorWhite}}langostas", "3 {{ColorWhite}}langostas" },
 }
 
 --[[
@@ -1015,8 +1067,32 @@ in their goldenTrinketEffects
 ]]
 
 EID.descriptions[languageCode].goldenTrinketData = {
-	-- Purple Heart
-	[5] = {findReplace = true, mult = 2},
+	[1] = {findReplace = true}, --Swallowed Penny
+	[3] = {findReplace = true}, --Watch Battery
+	[5] = {findReplace = true, mult = 2}, --Purple Heart
+	[8] = {append = true}, -- Cartridge
+	[20] = {findReplace = true}, -- Monkey Paw
+	[29] = {findReplace = true}, -- Fish Head
+	[49] = {append = true}, -- Bloody Penny
+	[50] = {append = true}, -- Burnt Penny
+	[51] = {append = true}, -- Flat Penny
+	[52] = {append = true}, -- Counterfeit Penny
+	[55] = {fullReplace = true}, -- Maggy's Faith
+	[70] = {findReplace = true}, -- Lice
+	[72] = {findReplace = true}, -- Error
+	[78] = {findReplace = true}, -- Second Hand
+	[81] = {findReplace = true}, -- Blind Rage
+	[85] = {fullReplace = true}, -- Karma
+	[86] = {findReplace = true}, -- Lil' Larva
+	[126] = {findReplace = true}, -- Rotten Penny
+	[156] = {findReplace = true}, -- NO!
+	[160] = {findReplace = true}, -- Lucky Bag
+	[163] = {findReplace = true}, -- Dingleberry
+	[164] = {findReplace = true}, -- Ring Cap
+	[168] = {findReplace = true}, -- Empty Heart
+	[169] = {findReplace = true, mult = 2, goldenOnly = true}, -- Child's Drawing
+	[176] = {findReplace = true}, -- Lil' Clot
+	[186] = {findReplace = true}, -- Apollyon's Best Friend
 }
 
 ---------- Cards ----------
@@ -1224,7 +1300,7 @@ local repCharacterInfo = {
 	[20] = {"Esaú", "Controlas a Jacob y Esaú al mismo tiempo#Ambos personajes sueltan una bomba al usarlas#Esaú se queda quieto al mantener {{ButtonRT}}#{{ButtonLT}} activa el objeto de Jacob, {{ButtonRB}} activa el objeto de Esau, manten presionado {{ButtonRT}} para usar su carta/pildora"},
 
 	[21] = {"Isaac Corrupto", "Los objetos en pedestales alternan entre 2 objetos#Solo puedes llevar 8 objetos pasivos#Puedes cambiar el orden de los objetos pasivos presionando {{ButtonRT}}"},
-	[22] = {"Magdalena Corrupta", "Drena lentamente tu salud al tener mas de 2 corazones#On contact, do a melee swing for 6x damage#{{HalfRedHeart}} Chance for enemies to drop Half Red Hearts that disappear in 2 seconds#Drop is guaranteed on melee kill#{{Collectible45}} Duplica la curación de objetos#{{AngelDevilChance}} Damage taken to draining hearts doesn't affect Devil Deal chance"},
+	[22] = {"Magdalena Corrupta", "Drena lentamente tu salud al tener mas de 2 corazones#On contact, do a melee swing for 6x damage#{{HalfHeart}} Chance for enemies to drop Half Red Hearts that disappear in 2 seconds#Drop is guaranteed on melee kill#{{Collectible45}} Duplica la curación de objetos#{{AngelDevilChance}} Damage taken to draining hearts doesn't affect Devil Deal chance"},
 	[23] = {"Caín Corrupto", "Los objetos en pedestales se transforman al tocarlos en varios recolectables"},
 	[24] = {"Judas Corrupto", "No puedes tener Corazones rojos#{{BlackHeart}} los Objetos de vida otorgan Corazones Negros"},
 	[25] = {"??? Corrupto", "Reemplaza tus bombas por Hechizos de caca#{{Crafting29}} Probabilidad de generar recursos de caca al matar enemigos#{{Collectible715}} Puedes almacenar el siguiente hechizo presionando {{ButtonRB}}"},

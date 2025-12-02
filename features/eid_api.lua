@@ -135,6 +135,7 @@ function EID:addCollectible(id, description, itemName, language)
 	if id > 4294960000 then modName = nil end
 	EID:CreateDescriptionTableIfMissing("custom", language)
 	EID.descriptions[language].custom["5.100." .. id] = {id, itemName, description, modName}
+	EID.ItemNames[language]["5.100." .. id] = itemName
 end
 
 ---Adds a description for a trinket.
@@ -151,6 +152,7 @@ function EID:addTrinket(id, description, itemName, language)
 	end
 	EID:CreateDescriptionTableIfMissing("custom", language)
 	EID.descriptions[language].custom["5.350." .. id] = {id, itemName, description, EID._currentMod}
+	EID.ItemNames[language]["5.350." .. id] = itemName
 end
 
 ---Adds character specific information, which can be viewed in the Item Reminder
@@ -245,6 +247,7 @@ function EID:addCard(id, description, itemName, language)
 	end
 	EID:CreateDescriptionTableIfMissing("custom", language)
 	EID.descriptions[language].custom["5.300." .. id] = {id, itemName, description, EID._currentMod}
+	EID.ItemNames[language]["5.300." .. id] = itemName
 end
 
 -- DEPRECATED! Does nothing! Don't use!
@@ -272,6 +275,7 @@ function EID:addPill(id, description, itemName, language)
 	if EID.isRepentance and EID.descriptions[language].horsepills[id+1] == nil then
 		EID.descriptions[language].horsepills[id+1] = {id, itemName, description, EID._currentMod}
 	end
+	EID.ItemNames[language]["5.70." .. id] = itemName
 end
 
 ---Adds a horsepill-specific description for a PillEffect
@@ -289,6 +293,7 @@ function EID:addHorsePill(id, description, itemName, language)
 	end
 	EID:CreateDescriptionTableIfMissing("horsepills", language)
 	EID.descriptions[language].horsepills[id+1] = {id, itemName, description, EID._currentMod}
+	EID.ItemNames[language]["5.70." .. id] = itemName
 end
 
 ---Adds a metadata for a pilleffect. Used for Placebo/False PHD
@@ -634,8 +639,13 @@ function EID:getDescriptionObj(Type, Variant, SubType, entity, checkModifiers)
 	description.Name = EID:getObjectName(Type, Variant, SubType)
 	description.Entity = entity or nil
 
+	local success, modularDescription = pcall(EID.GenerateDescription, nil, description)
 	local tableEntry = EID:getDescriptionData(Type, Variant, SubType)
-	description.Description = tableEntry and tableEntry[3] or EID:getXMLDescription(Type, Variant, SubType)
+	if success and modularDescription and modularDescription ~= "" then
+		description.Description = modularDescription
+	else
+		description.Description = tableEntry and tableEntry[3] or EID:getXMLDescription(Type, Variant, SubType)
+	end
 
 	description.Transformation = EID:getTransformation(Type, Variant, SubType)
 
@@ -895,6 +905,12 @@ end
 ---@param SubType integer
 ---@return string
 function EID:getObjectName(Type, Variant, SubType)
+	local fallbackName = Type.."."..Variant.."."..SubType
+	-- try to get name from EID.ItemNames table
+	local translatedName = EID.ItemNames[EID:getLanguage()][fallbackName]
+	local itemNameTableEntry = translatedName ~= "" and translatedName or EID.ItemNames[EID.DefaultLanguageCode][fallbackName]
+	if itemNameTableEntry then return itemNameTableEntry end
+
 	local tableName = EID:getTableName(Type, Variant, SubType)
 	local tableEntry = EID:getDescriptionData(Type, Variant, SubType)
 	local name = nil
@@ -903,7 +919,6 @@ function EID:getObjectName(Type, Variant, SubType)
 			name = tableEntry[2]
 		end
 	end
-	local fallbackName = Type.."."..Variant.."."..SubType
 	if tableName == "collectibles" then
 		if EID.itemConfig:GetCollectible(SubType) == nil then return fallbackName end
 		local vanillaName = EID.itemConfig:GetCollectible(SubType).Name
@@ -1340,6 +1355,14 @@ function EID:handleBulletpointIcon(text, ignoreBPConfig)
 	return "\007"
 end
 
+-- Find indentation markup, remove it and return the modified string and the number of indentations
+-- position of the markup in the text is irrelevant. it only affects the indentation of the bullet point
+---@param text string
+---@return string, integer
+function EID:handleTextIndentation(text)
+	return string.gsub(text, "{{Indent}}", "")
+end
+
 local colorFunc = nil
 ---Gets a KColor from a Markup-string (example Input: "{{ColorText}}").
 ---Returns the KColor object and a boolean value indicating if the given string was a color markup or not
@@ -1602,6 +1625,39 @@ function EID:removeDescriptionModifier(modifierName)
 	for i,v in ipairs(EID.DescModifiers) do
 		if v["name"] == modifierName then
 			table.remove(EID.DescModifiers,i)
+			return
+		end
+	end
+end
+
+---Adds Modular data modifier
+---@param modifierName string
+---@param condition fun(descObj: EID_DescObj): boolean
+---@param callback fun(descObj: EID_DescObj): EID_DescObj
+---@param position? integer
+function EID:addModularDataModifier(modifierName, condition, callback, position)
+	position = position or #EID.ModularDataModifiers + 1
+	for _, v in ipairs(EID.ModularDataModifiers) do
+		if v["name"] == modifierName then
+			v["condition"] = condition
+			v["callback"] = callback
+			return
+		end
+	end
+	table.insert(EID.ModularDataModifiers, position, {
+		name = modifierName,
+		condition = condition,
+		callback = callback
+	})
+end
+
+---Removes a Modular data modifier
+---@see EID.addModularDataModifier
+---@param modifierName string
+function EID:removeModularDataModifier(modifierName)
+	for i, v in ipairs(EID.ModularDataModifiers) do
+		if v["name"] == modifierName then
+			table.remove(EID.ModularDataModifiers, i)
 			return
 		end
 	end
@@ -2254,7 +2310,7 @@ end
 ---@return boolean
 ---@diagnostic disable-next-line: duplicate-set-field
 function EID:requiredForCollectionPage(itemID)
-	if not EID.SaveGame or EID.Config["SaveGameNumber"] == 0 or itemID >= CollectibleType.NUM_COLLECTIBLES or game:GetVictoryLap() > 0 or game:GetSeeds():IsCustomRun() then return false end
+	if not EID.SaveGame or EID.Config["SaveGameNumber"] == 0 or itemID >= CollectibleType.NUM_COLLECTIBLES or itemID <= 0 or game:GetVictoryLap() > 0 or game:GetSeeds():IsCustomRun() then return false end
 	return EID.SaveGame[EID.Config["SaveGameNumber"]].ItemNeedsPickup[itemID]
 end
 
@@ -2278,7 +2334,7 @@ end
 ---@param lazarusAdjust? boolean
 ---@return integer
 function EID:getPlayerID(entityPlayer, lazarusAdjust)
-	if not entityPlayer then return 0 end
+	if not EID:EntitySanityCheck(entityPlayer) then return 0 end
 	for i = 0, game:GetNumPlayers() - 1 do
 		local player = Isaac.GetPlayer(i)
 		if GetPtrHash(player) == GetPtrHash(entityPlayer) then
@@ -3019,6 +3075,81 @@ function EID:WatchForGlitchedCrown()
 	end
 end
 
+--- Cached table for item pool infos
+EID.CachedCollectibleItemPools = {}
+
+---Check Item Pools that contain certain collectible, updates EID.CachedCollectibleItemPools to returned value
+---@param collectibleType CollectibleType
+---@return table
+function EID:GetPoolsForCollectible(collectibleType)
+	if not EID.isRepentance then return end
+	local cached = EID.CachedCollectibleItemPools[collectibleType]
+	if cached then return cached end
+
+	local poolTable = {}
+	if not REPENTOGON then
+		-- non-rgon : catch from xmldata
+		local CraftingItemPools = EID.XMLItemPools
+		local ItemPoolTypeToXMLPool = { -- did this in case for excluding greed pools
+			[0] = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+			10, 11, 12, 13, 14, 15,
+			16, 17, 18, 20, 21, 19, 22, -- greed pools, enum does not match with xmldata
+			23, 24, 25, 26, 27, 28, 29, 30
+		}
+		for i = 0, ItemPoolType.NUM_ITEMPOOLS - 1 do
+			local xmlPool = ItemPoolTypeToXMLPool[i]
+			local t = CraftingItemPools[xmlPool + 1]
+			for _, element in ipairs(t) do
+				if element[1] == collectibleType and element[2] > 0 and not Isaac.GetItemConfig():GetCollectible(collectibleType).Hidden then
+					table.insert(poolTable, i)
+					break
+				end
+			end
+		end
+	else
+		-- rgon : catch from pool directly
+		local pool = game:GetItemPool()
+		local numPools = pool:GetNumItemPools()
+		for i = ItemPoolType.POOL_TREASURE, numPools - 1 do
+			local t = pool:GetCollectiblesFromPool(i)
+			for _, element in ipairs(t) do
+				if element.itemID == collectibleType and element.initialWeight > 0 and not Isaac.GetItemConfig():GetCollectible(collectibleType).Hidden then
+					table.insert(poolTable, i)
+					break
+				end
+			end
+		end
+	end
+	EID.CachedCollectibleItemPools[collectibleType] = poolTable
+	return poolTable
+end
+
+---Assign Item Pool Markup for Custom item pools
+---Normally this does nothing if REPENTOGON is not active
+---@param itemPoolType ItemPoolType
+---@param str String
+function EID:assignItemPoolMarkup(itemPoolType, str)
+	if str ~= nil and type(str) == "string" then
+		EID.ItemPoolTypeToMarkup[itemPoolType] = str
+	end
+end
+
+---Adds name for a item pool.
+---Normally this does nothing if REPENTOGON is not active
+---@param id ItemPoolType
+---@param poolName string
+---@param language EID_LanguageCode? @Default: "en_us"
+function EID:addItemPoolName(id, poolName, language)
+	poolName = poolName or nil
+	language = language or EID.DefaultLanguageCode
+	if id == -1 then
+		EID:WriteErrorMsg("Trying to add item pool name to id = -1, which is not allowed! (Name: "..tostring(poolName)..")")
+		return
+	end
+	EID:CreateDescriptionTableIfMissing("itemPoolNames", language)
+	EID.descriptions[language].itemPoolNames[id] = poolName
+end
+
 ---Replaces Variable placeholders in string with a given value
 ---Example: "My {1} message" --> "My test message"
 ---varID can be omitted to replace {1} (or pass in a string table, to replace {1}, {2}, etc.)
@@ -3063,14 +3194,16 @@ end
 
 ---Super simple table concatenation: https://www.tutorialspoint.com/concatenation-of-tables-in-lua-programming
 ---@generic T
----@param t1 T[]
----@param t2 T[]
+---@param table1 T[]
+---@param table2 T[]
 ---@return T[]
-function EID:ConcatTables(t1, t2)
-	for i = 1, #t2 do
-		t1[#t1 + 1] = t2[i]
+function EID:ConcatTables(table1, table2)
+	if table1 == nil then table1 = {} end
+	if table2 == nil then table2 = {} end
+	for _, value in ipairs(table2) do
+		table.insert(table1, value)
 	end
-	return t1
+	return table1
 end
 
 ---Thing to fix find/replace pairs with hyphens (like "1-2") or pluses (like +1 Health) breaking because of special characters

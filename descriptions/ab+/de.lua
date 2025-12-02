@@ -19,6 +19,7 @@ EID.descriptions[languageCode].alternativeLanguageCodes = {"german"}
 -- Fonts to be used with this language pack
 EID.descriptions[languageCode].fonts = EID.descriptions["en_us"].fonts
 
+
 ---------- Collectibles ----------
 
 EID.descriptions[languageCode].collectibles={
@@ -725,8 +726,11 @@ EID.descriptions[languageCode].transformations={
 -- Each language can do their own algorithm to modify the given text to their needs
 EID.descriptions[languageCode].PluralizeFunction = function(text, amount)
 	text = EID:ReplaceVariableStr(text, "singular_r", amount > 1 and "" or "r") -- add "r" to word if singular
-	text = EID:ReplaceVariableStr(text, "plural_n", amount > 1 and "e" or "") -- add "n" to word
+	text = EID:ReplaceVariableStr(text, "plural_e", amount > 1 and "e" or "") -- add "e" to word
 	text = EID:ReplaceVariableStr(text, "plural_en", amount > 1 and "en" or "") -- add "en" to word
+	text = EID:ReplaceVariableStr(text, "plural_n", amount > 1 and "n" or "") -- add "n" to word
+	text = EID:ReplaceVariableStr(text, "plural_e_sing_en", amount > 1 and "e" or "en") -- add "en" or "e" to word
+	text = EID:ReplaceVariableStr(text, "plural_e_sing_es", amount > 1 and "e" or "es") -- add "es" or "e" to word
 	text = EID:ReplaceVariableStr(text, "plural_s", amount > 1 and "s" or "") -- add "s" to word
 	return text
 end
@@ -740,13 +744,9 @@ EID.descriptions[languageCode].PurityBoosts = {[0] = "↑ {{Damage}} +4 Schaden"
 EID.descriptions[languageCode].CrookedPennyHeads = "Kopf"
 EID.descriptions[languageCode].CrookedPennyTails = "Zahl"
 
-EID.descriptions[languageCode].LuckModifier = "{1}% Wahrscheinlichkeit mit {2} Glück"
-
 EID.descriptions[languageCode].CollectionPageInfo = "Dieses Item muss für die Sammelseite eingesammelt werden!"
 
 EID.descriptions[languageCode].BlackFeatherInformation = "Aktuell {{ColorLime}}{1}{{CR}} Items (+{2} Schaden)"
-
-EID.descriptions[languageCode].SingleUseInfo = "{{Warning}} Einmalgebrauch {{Warning}}"
 
 EID.descriptions[languageCode].MCM = {
 	DemoObjectName = "Demo Objektname",
